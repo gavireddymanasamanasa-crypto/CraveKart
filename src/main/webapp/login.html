@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraveKart - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffaf5;
+    color: #30251f;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+    color: #f15a24;
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #44372f;
+    margin-left: 25px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #f15a24;
+}
+
+.hero {
+    max-width: 1150px;
+    min-height: 570px;
+    margin: 45px auto;
+    border-radius: 28px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: linear-gradient(135deg,#2b1f19,#3a2418 55%,#2a1a12);
+    box-shadow: 0 15px 40px #4b2c1b20;
+}
+
+.left {
+    color: white;
+    padding: 75px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.left p {
+    color: #f5d9c8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.features {
+    margin-top: 35px;
+    line-height: 2.8;
+    color: #ffe5d5;
+}
+
+.right {
+    padding: 45px 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border-radius: 22px;
+    padding: 35px;
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #887a70;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    background: #fff2e9;
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 25px;
+    gap: 3px;
+}
+
+.tabs button {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 12px 4px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    color: #765b4d;
+}
+
+.tabs button.active {
+    background: #f15a24;
+    color: white;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e7dcd4;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #f15a24;
+    box-shadow: 0 0 0 3px #f15a2415;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #f15a24;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #d94b1b;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+    color: #c0392b;
+    min-height: 18px;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #77675d;
+}
+
+.signup a {
+    color: #f15a24;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#otpSection,
+#emailOtpSection {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #8a7c72;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        margin: 20px;
+    }
+
+    .left {
+        padding: 40px 30px;
+    }
+
+    .left h1 {
+        font-size: 32px;
+    }
+
+    .right {
+        padding: 25px 15px;
+    }
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 420px) {
+    .login-card {
+        padding: 25px 18px;
+    }
+
+    .tabs button {
+        font-size: 11px;
+        padding: 11px 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CraveKart</div>
+    <nav>
+        <a href="home">Home</a>
+        <a href="login.html">Login</a>
+        <a href="signup.jsp">Sign Up</a>
+        <a href="cart.jsp">Cart 🛒</a>
+        <a href="profile.jsp">Profile 👤</a>
+    </nav>
+</header>
+
+<div class="hero">
+
+    <section class="left">
+        <h1>Welcome Back to CraveKart!</h1>
+
+        <p>Your favourite food, just one click away! Sign in to explore delicious meals and enjoy convenient food delivery.</p>
+
+        <div class="features">
+            <p>🍕 Delicious food from your favourite restaurants</p>
+            <p>🚚 Fast and convenient delivery</p>
+            <p>❤️ Your favourite meals in one place</p>
+        </div>
+    </section>
+
+    <section class="right">
+        <div class="login-card">
+
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Login to your CraveKart account</p>
+
+            <div class="tabs">
+                <button type="button" id="emailTab" class="active" onclick="showTab('email')">Email Login</button>
+                <button type="button" id="phoneTab" onclick="showTab('phone')">Mobile OTP</button>
+                <button type="button" id="emailOtpTab" onclick="showTab('emailOtp')">Email OTP</button>
+            </div>
+
+            <!-- EMAIL AND PASSWORD LOGIN -->
+            <div id="emailPanel" class="panel active">
+                <form action="login" method="post">
+                    <label for="username">Email Address</label>
+                    <input type="email" id="username" name="username" placeholder="Enter your email" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                    <button type="submit" class="login-btn">Login to Account</button>
+                </form>
+            </div>
+
+            <!-- MOBILE OTP LOGIN -->
+            <div id="phonePanel" class="panel">
+
+                <div id="phoneSection">
+                    <label for="phone">Registered Mobile Number</label>
+                    <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number">
+                    <button type="button" class="login-btn" onclick="sendOtp()">Send OTP</button>
+                </div>
+
+                <div id="otpSection">
+                    <label for="otp">Enter OTP</label>
+                    <input type="text" id="otp" maxlength="6" inputmode="numeric" placeholder="Enter the OTP">
+                    <button type="button" class="login-btn" onclick="verifyOtp()">Verify OTP &amp; Login</button>
+                </div>
+
+                <p id="phoneMessage" class="message"></p>
+            </div>
+
+            <!-- EMAIL OTP LOGIN -->
+            <div id="emailOtpPanel" class="panel">
+
+                <div id="emailOtpSendSection">
+                    <label for="emailOtpEmail">Registered Email Address</label>
+                    <input type="email" id="emailOtpEmail" placeholder="Enter your registered email" autocomplete="email">
+                    <button type="button" class="login-btn" onclick="sendEmailOtp()">Send Email OTP</button>
+                </div>
+
+                <div id="emailOtpSection">
+                    <label for="emailOtp">Enter Email OTP</label>
+                    <input type="text" id="emailOtp" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP">
+                    <button type="button" class="login-btn" onclick="verifyEmailOtp()">Verify OTP &amp; Login</button>
+                </div>
+
+                <p id="emailOtpMessage" class="message"></p>
+            </div>
+
+            <p id="loginMessage" class="message"></p>
+
+            <div class="signup">
+                Don't have an account?
+                <a href="signup.jsp">Create Account</a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 CraveKart. All Rights Reserved.
+</footer>
+
+<script>
+
+function getContextPath() {
+    const path = window.location.pathname;
+    const firstSlash = path.indexOf("/", 1);
+    return firstSlash === -1 ? "" : path.substring(0, firstSlash);
+}
+
+function showTab(tab) {
+    ["email", "phone", "emailOtp"].forEach(function (name) {
+        document.getElementById(name + "Panel").classList.toggle("active", tab === name);
+        document.getElementById(name + "Tab").classList.toggle("active", tab === name);
+    });
+}
+
+// MOBILE OTP - SEND
+async function sendOtp() {
+
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("phoneMessage");
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        message.textContent = "Enter a valid 10-digit mobile number.";
+        return;
+    }
+
+    message.textContent = "Sending OTP...";
+
+    try {
+        const response = await fetch(getContextPath() + "/sendOtp", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: "phone=" + encodeURIComponent(phone)
+        });
+
+        const result = await response.text();
+
+        if (response.ok && result.trim() === "OTP_SENT") {
+            document.getElementById("phoneSection").style.display = "none";
+            document.getElementById("otpSection").style.display = "block";
+            message.textContent = "OTP sent to your registered mobile number.";
+        } else {
+            message.textContent = result;
+        }
+
+    } catch (error) {
+        message.textContent = "Unable to send OTP. Please try again.";
+    }
+}
+
+// MOBILE OTP - VERIFY
+function verifyOtp() {
+
+    const otp = document.getElementById("otp").value.trim();
+    const message = document.getElementById("phoneMessage");
+
+    if (!/^[0-9]{4,9}$/.test(otp)) {
+        message.textContent = "Enter a valid OTP.";
+        return;
+    }
+
+    message.textContent = "Verifying OTP...";
+    submitOtp("/verifyOtp", otp);
+}
+
+// EMAIL OTP - SEND
+async function sendEmailOtp() {
+
+    const email = document.getElementById("emailOtpEmail").value.trim();
+    const message = document.getElementById("emailOtpMessage");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.style.color = "#c0392b";
+        message.textContent = "Enter a valid email address.";
+        return;
+    }
+
+    message.style.color = "#887a70";
+    message.textContent = "Sending OTP to your email...";
+
+    try {
+        const response = await fetch(getContextPath() + "/sendEmailOtp", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: "email=" + encodeURIComponent(email)
+        });
+
+        const result = (await response.text()).trim();
+
+        if (response.ok && result === "OTP_SENT") {
+
+            document.getElementById("emailOtpSendSection").style.display = "none";
+            document.getElementById("emailOtpSection").style.display = "block";
+
+            message.style.color = "#218838";
+            message.textContent = "OTP sent successfully to your email.";
+
+        } else {
+
+            const replies = {
+                INVALID_EMAIL: "Enter a valid email address.",
+                EMAIL_NOT_REGISTERED: "This email is not registered.",
+                INVALID_ROLE: "Only customers can use OTP login.",
+                PLEASE_WAIT: "Please wait 30 seconds before requesting again.",
+                EMAIL_CONFIGURATION_ERROR: "Email is not configured on the server.",
+                OTP_SEND_FAILED: "Could not send OTP. Please try again."
+            };
+
+            message.style.color = "#c0392b";
+            message.textContent = replies[result] || "Unable to send OTP.";
+
+            if (result === "PLEASE_WAIT") {
+                document.getElementById("emailOtpSection").style.display = "block";
+            }
+        }
+
+    } catch (error) {
+        message.style.color = "#c0392b";
+        message.textContent = "Unable to send email OTP. Please try again.";
+    }
+}
+
+// EMAIL OTP - VERIFY
+function verifyEmailOtp() {
+
+    const otp = document.getElementById("emailOtp").value.trim();
+    const message = document.getElementById("emailOtpMessage");
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        message.style.color = "#c0392b";
+        message.textContent = "Enter a valid 6-digit OTP.";
+        return;
+    }
+
+    message.style.color = "#887a70";
+    message.textContent = "Verifying email OTP...";
+    submitOtp("/verifyEmailOtp", otp);
+}
+
+// Submits the OTP as a normal form so the servlet can redirect
+function submitOtp(url, otp) {
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = getContextPath() + url;
+
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "otp";
+    input.value = otp;
+
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// LOGIN ERRORS
+const params = new URLSearchParams(window.location.search);
+
+if (params.has("error")) {
+
+    const error = params.get("error");
+
+    const errors = {
+        empty: "Please enter your email and password.",
+        invalid: "Invalid email or password.",
+        role: "Your account role is not valid.",
+        invalidOtp: "Invalid or expired OTP. Please try again.",
+        otpService: "OTP verification failed. Please try again.",
+        emailOtpInvalid: "Incorrect email OTP. Please try again.",
+        emailOtpService: "Email OTP verification failed. Please try again.",
+        sessionExpired: "Session expired. Please request a new OTP.",
+        otpNotFound: "Please request an OTP first.",
+        otpExpired: "OTP expired. Please request a new one.",
+        tooManyAttempts: "Too many attempts. Please request a new OTP.",
+        invalidUser: "This account cannot log in."
+    };
+
+    document.getElementById("loginMessage").textContent =
+        errors[error] || "Login failed.";
+
+    if (error === "emailOtpInvalid") {
+        showTab("emailOtp");
+        document.getElementById("emailOtpSendSection").style.display = "none";
+        document.getElementById("emailOtpSection").style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>

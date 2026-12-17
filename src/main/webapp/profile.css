@@ -1,0 +1,657 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #302044;
+    background: #f4edff;
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    min-height: 78px;
+    padding: 0 6%;
+    background: #302044;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(48, 32, 68, 0.15);
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span:last-child {
+    color: #ff8b24;
+}
+
+.logo-icon {
+    margin-right: 8px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #ff9a39;
+}
+
+.navbar nav a.active {
+    background: #ff8b24;
+    padding: 12px 22px;
+    border-radius: 25px;
+}
+
+/* =========================
+   PAGE BACKGROUND
+========================= */
+
+.profile-page {
+    min-height: calc(100vh - 78px);
+    padding: 45px 4%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 5% 10%, #dfcaff 0, transparent 25%),
+        radial-gradient(circle at 95% 90%, #e9d7ff 0, transparent 25%),
+        linear-gradient(135deg, #f4eaff, #eee9ff);
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-layout {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 760px;
+
+    display: grid;
+    grid-template-columns: 34% 66%;
+
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(48, 32, 68, 0.15);
+}
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+
+.profile-sidebar {
+    background: linear-gradient(
+        160deg,
+        #e9d9ff,
+        #f1e5ff,
+        #e9ddff
+    );
+
+    padding: 55px 30px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+    min-height: 760px;
+}
+
+/* Avatar */
+
+.avatar-circle {
+    width: 175px;
+    height: 175px;
+
+    border: 7px solid #ff8b24;
+    border-radius: 50%;
+
+    background: #38204f;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 8px 25px rgba(48, 32, 68, 0.2);
+
+    margin-bottom: 25px;
+}
+
+.avatar-circle span {
+    font-size: 85px;
+}
+
+/* Sidebar heading */
+
+.profile-sidebar h1 {
+    font-size: 36px;
+    color: #39214f;
+    margin-bottom: 12px;
+}
+
+.sidebar-description {
+    max-width: 270px;
+    color: #71657e;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Divider */
+
+.sidebar-line {
+    width: 80%;
+    height: 2px;
+    background: #ff8b24;
+    margin: 32px 0;
+}
+
+/* Food slogan */
+
+.food-message {
+    text-align: center;
+}
+
+.food-icon {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.food-message h2 {
+    font-size: 29px;
+    font-style: italic;
+    color: #39214f;
+    margin: 7px 0;
+}
+
+.orange-underline {
+    width: 120px;
+    height: 5px;
+    background: #ff8b24;
+    border-radius: 50%;
+    margin: 15px auto;
+    transform: rotate(-8deg);
+}
+
+/* =========================
+   BURGER IMAGE
+   DIRECTLY BELOW FOOD HEADING
+========================= */
+
+.profile-sidebar .burger-art {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 240px;
+    height: 155px;
+
+    margin: 10px auto 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: none;
+    z-index: 2;
+}
+
+.profile-sidebar .burger-art img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* =========================
+   RIGHT PROFILE CONTENT
+========================= */
+
+.profile-content {
+    position: relative;
+    padding: 50px 55px 145px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* Form heading */
+
+.form-top {
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.small-label {
+    color: #f58220;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.form-top h2 {
+    color: #302044;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.form-top p {
+    color: #81788a;
+    font-size: 16px;
+}
+
+/* =========================
+   FORM FIELDS
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.form-group label {
+    display: block;
+    color: #39264f;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid #ded9e8;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #39313f;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #a77be0;
+    box-shadow: 0 0 0 3px rgba(167, 123, 224, 0.14);
+}
+
+/* Readonly fields */
+
+.form-group input[readonly] {
+    background: #f0eef4;
+    color: #777080;
+    cursor: not-allowed;
+}
+
+/* =========================
+   SUCCESS AND ERROR
+========================= */
+
+.success-message {
+    color: #187a42;
+    background: #e7f7ed;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.error-message {
+    color: #c62828;
+    background: #ffeded;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 28px;
+
+    position: relative;
+    z-index: 3;
+}
+
+.save-btn,
+.logout-btn {
+    min-height: 50px;
+    padding: 13px 25px;
+
+    border-radius: 12px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* Save button */
+
+.save-btn {
+    color: white;
+    background: #39214f;
+    border: 2px solid #39214f;
+}
+
+.save-btn:hover {
+    background: #ff8b24;
+    border-color: #ff8b24;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(255, 139, 36, 0.25);
+}
+
+/* Logout button */
+
+.logout-btn {
+    color: white;
+    background: #ff8b24;
+    border: 2px solid #ff8b24;
+}
+
+.logout-btn:hover {
+    color: white;
+    background: #39214f;
+    border-color: #39214f;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(57, 33, 79, 0.2);
+}
+
+/* =========================
+   DELIVERY RIDER
+   BOTTOM RIGHT
+========================= */
+
+.rider-art {
+    position: absolute;
+    right: 30px;
+    bottom: 20px;
+
+    font-size: 105px;
+    line-height: 1;
+
+    z-index: 1;
+    pointer-events: none;
+
+    filter: drop-shadow(0 8px 6px rgba(48, 32, 68, 0.18));
+}
+
+.rider-caption {
+    position: absolute;
+    right: 155px;
+    bottom: 45px;
+
+    color: #a17acb;
+    font-size: 13px;
+    font-weight: 600;
+    font-style: italic;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .profile-page {
+        padding: 30px 3%;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar {
+        padding: 35px 25px;
+        min-height: 580px;
+    }
+
+    .profile-content {
+        padding: 40px 35px 140px;
+    }
+
+    /* Burger stays below slogan */
+
+    .profile-sidebar .burger-art {
+        position: relative;
+        left: auto;
+        bottom: auto;
+
+        width: 220px;
+        height: 145px;
+
+        margin: 10px auto 0;
+        transform: none;
+    }
+
+    .rider-art {
+        font-size: 80px;
+        right: 20px;
+        bottom: 15px;
+    }
+
+    .rider-caption {
+        display: none;
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 550px) {
+
+    .navbar {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .profile-page {
+        padding: 18px 10px;
+    }
+
+    .profile-sidebar {
+        min-height: 520px;
+    }
+
+    .avatar-circle {
+        width: 135px;
+        height: 135px;
+    }
+
+    .avatar-circle span {
+        font-size: 65px;
+    }
+
+    .profile-sidebar h1 {
+        font-size: 29px;
+    }
+
+    .food-message h2 {
+        font-size: 25px;
+    }
+
+    /* Burger directly below slogan on mobile */
+
+    .profile-sidebar .burger-art {
+        position: relative;
+        left: auto;
+        bottom: auto;
+
+        width: 200px;
+        height: 130px;
+
+        margin: 10px auto 0;
+        padding: 0;
+
+        transform: none;
+    }
+
+    .profile-sidebar .burger-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .profile-content {
+        padding: 30px 20px 125px;
+    }
+
+    .form-top h2 {
+        font-size: 25px;
+    }
+
+    .form-top p {
+        font-size: 14px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .save-btn,
+    .logout-btn {
+        width: 100%;
+    }
+
+    .rider-art {
+        font-size: 65px;
+        right: 12px;
+        bottom: 10px;
+    }
+}
+/* =========================
+   INCREASE BURGER IMAGE SIZE
+========================= */
+
+.profile-sidebar .burger-art {
+    width: 310px !important;
+    height: 210px !important;
+    margin: 15px auto 0 !important;
+}
+
+.profile-sidebar .burger-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* MOBILE SIZE */
+
+@media (max-width: 550px) {
+    .profile-sidebar .burger-art {
+        width: 260px !important;
+        height: 175px !important;
+    }
+}
+/* =========================
+   EXTRA LARGE BURGER IMAGE
+========================= */
+
+.profile-sidebar .burger-art {
+    width: 380px !important;
+    height: 250px !important;
+    max-width: 110% !important;
+    margin: 15px auto 0 !important;
+}
+
+.profile-sidebar .burger-art img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .profile-sidebar .burger-art {
+        width: 310px !important;
+        height: 210px !important;
+        max-width: 100% !important;
+    }
+}

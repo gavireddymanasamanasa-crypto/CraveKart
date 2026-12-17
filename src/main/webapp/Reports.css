@@ -1,0 +1,321 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3f8;
+    color: #302b3d;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    background: #252231;
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.logo {
+    font-size: 27px;
+    margin-bottom: 42px;
+    padding-left: 10px;
+}
+
+.logo span {
+    color: #f15a24;
+}
+
+.menu-heading {
+    color: #aaa5b7;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 20px 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #d7d3e0;
+    text-decoration: none;
+    padding: 14px 13px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar a span {
+    margin-right: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f15a24;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #888394;
+    font-size: 14px;
+}
+
+.admin-label {
+    background: #fff0e9;
+    color: #f15a24;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* STATISTICS CARDS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-bottom: 4px solid #f15a24;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #fff0e9;
+    color: #f15a24;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.stat-card p {
+    color: #888394;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    color: #302b3d;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card span {
+    color: #9993a2;
+    font-size: 11px;
+}
+
+.orders-card {
+    border-color: #2878d0;
+}
+
+.orders-card .stat-icon {
+    background: #eaf3ff;
+    color: #2878d0;
+}
+
+.customers-card {
+    border-color: #19a88f;
+}
+
+.customers-card .stat-icon {
+    background: #e6f8f4;
+    color: #19a88f;
+}
+
+.restaurants-card {
+    border-color: #9a70c5;
+}
+
+.restaurants-card .stat-icon {
+    background: #f3ebfa;
+    color: #9a70c5;
+}
+
+/* ADDITIONAL INFO */
+.admin-info {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-info div {
+    background: #302b3d;
+    color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+.admin-info span {
+    color: #c9c2d5;
+    font-size: 13px;
+}
+
+.admin-info h2 {
+    margin-top: 10px;
+    font-size: 21px;
+}
+
+/* CHARTS */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    min-width: 0;
+}
+
+.chart-heading {
+    margin-bottom: 20px;
+}
+
+.chart-heading h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.chart-heading p {
+    font-size: 12px;
+    color: #9993a2;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.restaurant-chart {
+    grid-column: 1 / -1;
+}
+
+.restaurant-chart .chart-container {
+    height: 280px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 22px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-chart {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 15px;
+        padding-left: 3px;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .sidebar a span {
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .menu-heading {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-info {
+        flex-direction: column;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CraveKart - Order Confirmed</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="orderConformation.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <a href="callRestaurantServlet" class="logo">
+            Crave<span>Kart.</span>
+        </a>
+
+        <nav>
+            <a href="callRestaurantServlet">Home</a>
+            <a href="callRestaurantServlet">Restaurants</a>
+            <a href="cart.jsp">Cart 🛒</a>
+            <a href="profile.jsp">Profile 👤</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ORDER CONFIRMATION -->
+    <main>
+
+        <div class="confirmation-container">
+
+            <!-- SUCCESS ICON -->
+            <div class="success-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 12l5 5L20 7"/>
+                </svg>
+
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+            <h1>
+                Order <span>Placed!</span>
+            </h1>
+
+            <p class="subtitle">
+                Thank you for ordering with CraveKart!
+                Your order has been successfully placed.
+                Get ready to enjoy your favourite food.
+            </p>
+
+
+            <!-- FOOD IMAGE -->
+            <img
+                class="food-image"
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000&auto=format&fit=crop"
+                alt="Delicious food prepared for delivery">
+
+
+            <!-- ORDER STATUS -->
+            <div class="status-card">
+
+                <h3>What happens next?</h3>
+
+                <div class="status-row">
+                    <span class="status-dot"></span>
+                    <span>Your order has been placed successfully.</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="status-dot"></span>
+                    <span>The restaurant can now start preparing your food.</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="status-dot"></span>
+                    <span>Your delicious meal is on its way to you soon!</span>
+                </div>
+
+            </div>
+
+
+            <!-- EXPLORE BUTTON -->
+            <a href="callRestaurantServlet" class="explore-btn">
+                Explore More Restaurants →
+            </a>
+
+
+            <!-- BOTTOM MESSAGE -->
+            <p class="bottom-text">
+                Thank you for choosing CraveKart ❤️
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 CraveKart. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>

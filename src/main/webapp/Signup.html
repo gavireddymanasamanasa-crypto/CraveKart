@@ -1,0 +1,750 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CraveKart - Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #fffaf5;
+    color: #292522;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 7%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 10;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f15a24;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 8px rgba(241,90,36,0.25));
+}
+
+.logo span {
+    color: #292522;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f15a24;
+}
+
+.signup-nav {
+    background: #f15a24;
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 25px;
+}
+
+.signup-nav:hover {
+    background: #d94716;
+}
+
+/* =====================================
+   HERO SECTION (DARK CARD + ROTATING PLATE)
+===================================== */
+
+.hero-wrap {
+    padding: 40px 8%;
+}
+
+.main-section {
+    position: relative;
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+    padding: 55px 56px;
+
+    background: linear-gradient(135deg, #2b1f19 0%, #3a2418 55%, #2a1a12 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 32px;
+    overflow: hidden;
+}
+
+/* orange glow behind the signup card */
+.main-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 45%, rgba(241,90,36,0.28), transparent 55%);
+    pointer-events: none;
+}
+
+/* LEFT CONTENT */
+
+.left-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 600px;
+    color: white;
+}
+
+.tag {
+    display: inline-block;
+    background: #f15a24;
+    color: white;
+    padding: 10px 19px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.left-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.2;
+    color: white;
+    margin-bottom: 22px;
+}
+
+.left-content h1 span {
+    font-family: 'Playfair Display', serif;
+    color: #ffb347;
+}
+
+.left-content p {
+    color: #f3e8df;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* FEATURES */
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: white;
+    font-weight: 600;
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+/* RIGHT FORM */
+
+.form-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 465px;
+    flex-shrink: 0;
+}
+
+/* ROTATING PLATE BEHIND THE SIGNUP CARD */
+
+.plate-deco {
+    position: absolute;
+    top: -90px;
+    right: -100px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid rgba(255,255,255,0.3);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    animation: spin 28s linear infinite;
+    z-index: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.signup-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    background: white;
+    padding: 30px 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.signup-card h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    margin-bottom: 8px;
+    color: #292522;
+}
+
+.signup-card h2 span {
+    font-family: 'Playfair Display', serif;
+    color: #f15a24;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 21px;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #38312c;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dedbd8;
+    border-radius: 8px;
+    outline: none;
+    background: #fffdfb;
+    color: #292522;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #f15a24;
+    box-shadow: 0 0 0 3px rgba(241,90,36,0.10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
+    font-size: 13px;
+}
+
+.form-group textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.signup-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 9px;
+    background: #f15a24;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: #d94716;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(241,90,36,0.22);
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    text-align: center;
+    margin-top: 17px;
+    color: #777;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #f15a24;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: #292522;
+    color: white;
+    text-align: center;
+    padding: 17px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+    .hero-wrap {
+        padding: 24px 5%;
+    }
+
+    .main-section {
+        padding: 45px 30px;
+        gap: 30px;
+    }
+
+    .left-content h1 {
+        font-size: 42px;
+    }
+
+    .form-container {
+        max-width: 430px;
+    }
+
+    .plate-deco {
+        width: 200px;
+        height: 200px;
+        top: -70px;
+        right: -70px;
+    }
+
+}
+
+@media(max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 17px;
+        padding: 17px 5%;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .main-section {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 40px 22px;
+        gap: 35px;
+    }
+
+    .left-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .left-content h1 {
+        font-size: 36px;
+    }
+
+    .features {
+        align-items: center;
+    }
+
+    .form-container {
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .plate-deco {
+        width: 170px;
+        height: 170px;
+        top: -60px;
+        right: -40px;
+    }
+
+}
+
+@media(max-width: 450px) {
+
+    .signup-card {
+        padding: 25px 19px;
+    }
+
+    .signup-card h2 {
+        font-size: 27px;
+    }
+
+    .left-content h1 {
+        font-size: 32px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="${pageContext.request.contextPath}/home"
+       class="logo">
+
+        <svg class="logo-icon"
+             viewBox="0 0 64 64"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <linearGradient id="logoGrad"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                    <stop offset="0%" stop-color="#ffb347"/>
+                    <stop offset="100%" stop-color="#f15a24"/>
+
+                </linearGradient>
+            </defs>
+
+            <circle cx="32" cy="32" r="30"
+                    fill="url(#logoGrad)"/>
+
+            <path d="M20 26h24l-2.5 20a3 3 0 0 1-3 2.6H25.5a3 3 0 0 1-3-2.6L20 26z"
+                  fill="white"/>
+
+            <path d="M25 26v-3a7 7 0 0 1 14 0v3"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        Crave<span>Kart.</span>
+
+    </a>
+
+    <nav>
+
+        <a href="${pageContext.request.contextPath}/home">
+            Home
+        </a>
+
+        <a href="${pageContext.request.contextPath}/login.jsp">
+            Login
+        </a>
+
+        <a href="${pageContext.request.contextPath}/signup.jsp"
+           class="signup-nav">
+            Sign Up
+        </a>
+
+        <a href="${pageContext.request.contextPath}/cart.jsp">
+            Cart 🛒
+        </a>
+
+        <a href="${pageContext.request.contextPath}/profile.jsp">
+            Profile 👤
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION (DARK CARD + ROTATING PLATE) -->
+
+<main class="hero-wrap">
+
+<div class="main-section">
+
+    <!-- LEFT CONTENT -->
+
+    <div class="left-content">
+
+        <span class="tag">
+            🍽️ Welcome to CraveKart
+        </span>
+
+        <h1>
+            Delicious food,
+            <span>delivered to your door!</span>
+        </h1>
+
+        <p>
+            Create your CraveKart account and discover delicious
+            meals from your favourite restaurants. Enjoy easy
+            ordering, quick delivery and a wonderful food experience.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">🍕</div>
+
+                <span>Discover amazing restaurants</span>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">🚀</div>
+
+                <span>Enjoy quick and easy ordering</span>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">❤️</div>
+
+                <span>Make every meal special</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE REGISTRATION FORM -->
+
+    <div class="form-container">
+
+        <!-- ROTATING PLATE BEHIND THE CARD -->
+        <img class="plate-deco"
+             src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=700&auto=format&fit=crop"
+             alt="Delicious biryani">
+
+        <div class="signup-card">
+
+            <h2>Create <span>Account</span></h2>
+
+            <p class="subtitle">
+                Register now and start ordering!
+            </p>
+
+            <form action="${pageContext.request.contextPath}/signup"
+                  method="post">
+
+                <!-- USER NAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        User Name
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="e.g. Manasa Gavireddy"
+                           required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="e.g. manasa@gmail.com"
+                           required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <textarea id="address"
+                              name="address"
+                              placeholder="e.g. 123, MG Road, Bengaluru, Karnataka"
+                              required></textarea>
+
+                </div>
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Role
+                    </label>
+
+                    <select id="role"
+                            name="role"
+                            required>
+
+                        <option value="" disabled selected>
+                            Select your role
+                        </option>
+
+                        <option value="user">
+                            User
+                        </option>
+
+                        <option value="customer">
+                            Customer
+                        </option>
+                        <option value="customer">
+                            Admin
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit" class="signup-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="${pageContext.request.contextPath}/login.jsp">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 CraveKart. All Rights Reserved.
+
+</footer>
+
+</body>
+</html>

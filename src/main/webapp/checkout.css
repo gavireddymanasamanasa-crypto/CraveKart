@@ -1,0 +1,427 @@
+
+/* ==============================
+   GENERAL RESET
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF3EB;
+    color: #292522;
+}
+
+/* ==============================
+   HEADER
+============================== */
+.checkout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f15a24;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.checkout-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.checkout-header nav a {
+    text-decoration: none;
+    color: #292522;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.checkout-header nav a:hover {
+    color: #f15a24;
+}
+
+/* ==============================
+   PAGE TITLE
+============================== */
+.checkout-hero {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+.checkout-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #292522;
+}
+
+.checkout-hero p {
+    color: #77716c;
+    font-size: 15px;
+}
+
+/* ==============================
+   MAIN CHECKOUT CONTAINER
+============================== */
+.checkout-container {
+    width: 84%;
+    max-width: 1200px;
+    margin: 20px auto 60px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-left,
+.checkout-right {
+    width: 100%;
+}
+
+/* ==============================
+   CHECKOUT CARDS
+============================== */
+.checkout-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.checkout-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #292522;
+}
+
+.section-description {
+    color: #88817b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   FORM INPUTS
+============================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #39332f;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5ded7;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #292522;
+    background: #fffdfb;
+    outline: none;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #f15a24;
+    box-shadow: 0 0 0 3px rgba(241, 90, 36, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* TWO COLUMN FORM ROW */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* ==============================
+   PAYMENT SECTION
+============================== */
+.payment-card {
+    margin-top: 25px;
+}
+
+.payment-option {
+    border: 1px solid #eee5dd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 13px;
+    transition: all 0.3s ease;
+}
+
+.payment-option:hover {
+    border-color: #f15a24;
+    background: #fff8f4;
+}
+
+.payment-option label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #f15a24;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.payment-icon {
+    font-size: 25px;
+}
+
+.payment-option strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.payment-option small {
+    display: block;
+    color: #88817b;
+    font-size: 12px;
+}
+
+/* ==============================
+   PROCEED TO PAYMENT BUTTON
+============================== */
+.place-order-btn {
+    width: 100%;
+    padding: 16px;
+    background: #f15a24;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.place-order-btn:hover {
+    background: #d94a19;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   ORDER SUMMARY
+============================== */
+.checkout-right {
+    position: sticky;
+    top: 25px;
+}
+
+.order-summary {
+    padding: 28px;
+}
+
+.order-summary h2 {
+    margin-bottom: 25px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #68615b;
+}
+
+.summary-item span:last-child {
+    font-weight: 600;
+    color: #292522;
+}
+
+.discount-row span:last-child {
+    color: #269653;
+}
+
+.order-summary hr {
+    border: none;
+    border-top: 1px dashed #ded5cd;
+    margin: 22px 0;
+}
+
+/* ==============================
+   GRAND TOTAL
+============================== */
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-total strong:last-child {
+    color: #f15a24;
+    font-size: 22px;
+}
+
+/* ==============================
+   EDIT CART BUTTON
+============================== */
+.edit-cart-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #292522;
+    background: #fff8f4;
+    border: 1px solid #f15a24;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.edit-cart-btn:hover {
+    background: #f15a24;
+    color: #ffffff;
+}
+
+/* ==============================
+   BACK TO CART
+============================== */
+.back-to-cart {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    text-decoration: none;
+    color: #f15a24;
+    border: 1px solid #f15a24;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.back-to-cart:hover {
+    background: #f15a24;
+    color: #ffffff;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+.checkout-footer {
+    text-align: center;
+    padding: 22px;
+    background: #ffffff;
+    color: #88817b;
+    font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 900px) {
+
+    .checkout-container {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-right {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .checkout-header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .checkout-header nav {
+        gap: 20px;
+    }
+
+    .checkout-hero h1 {
+        font-size: 30px;
+    }
+
+    .checkout-container {
+        width: 92%;
+    }
+
+    .checkout-card {
+        padding: 22px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .summary-total {
+        font-size: 16px;
+    }
+}
+
+/* CRAVEKART LOGO */
+
+.checkout-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f15a24;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.checkout-header .logo-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 8px rgba(241,90,36,0.35));
+}
+
+.checkout-header .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: -0.5px;
+    color: #f15a24;
+}
+
+.checkout-header .logo-text span {
+    color: #292522;
+}
